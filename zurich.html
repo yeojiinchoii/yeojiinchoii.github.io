@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <title>Yeojin - Zurich</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD"
+      crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261116f" />
+    <script src="script.js"></script>
+    <style>
+      /* TravelX case study. Scoped to this page so shared CSS stays unchanged.
+         To replace a placeholder, add an img inside .travelx-ph-frame:
+         <img src="images/travelx-hero.jpg" alt="TravelX claims portal">
+         The frame keeps its ratio and the label hides. */
+      .page-travelx .travelx-hero-banner {
+        height: auto;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #141414;
+        padding: calc(6.25rem + env(safe-area-inset-top, 0px)) var(--page-gutter) clamp(2.75rem, 6vw, 4.5rem);
+      }
+
+      .page-travelx .travelx-hero-banner .content {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: min(100%, 52rem);
+        padding: 0;
+        text-align: center;
+      }
+
+      .page-travelx .travelx-hero-banner.hero-enter .content {
+        animation: none;
+      }
+
+      .page-travelx .travelx-hero-banner .display-2 {
+        max-width: 16em;
+        margin: 0 auto;
+        font-size: clamp(2.15rem, 4.8vw, 3.7rem);
+        color: #fff;
+      }
+
+      .page-travelx .travelx-deck {
+        max-width: 38rem;
+        margin: 1.15rem auto 0;
+        font-size: 1.05rem;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .page-travelx .travelx-hero-banner .travelx-hero-line {
+        margin: 1.35rem 0 0;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .page-travelx .section-title {
+        font-family: var(--font-title);
+        font-weight: 600;
+        line-height: 1.15;
+        margin-bottom: 40px;
+        color: var(--text-heading);
+      }
+
+      .page-travelx .travelx-block + .travelx-block {
+        margin-top: 2rem;
+      }
+
+      .page-travelx .travelx-block h3 {
+        margin-bottom: 0.35rem;
+      }
+
+      .page-travelx .travelx-block p:last-child {
+        margin-bottom: 0;
+      }
+
+      .page-travelx .travelx-list {
+        margin: 0.35rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .page-travelx .travelx-list li {
+        position: relative;
+        margin: 0.4rem 0;
+        padding-left: 1rem;
+      }
+
+      .page-travelx .travelx-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.68em;
+        width: 0.4rem;
+        height: 1px;
+        background: #1a1a1a;
+      }
+
+      .page-travelx .travelx-steps {
+        list-style: none;
+        margin: 0.5rem 0 0;
+        padding: 0;
+      }
+
+      .page-travelx .travelx-steps li {
+        display: grid;
+        grid-template-columns: 2.6rem 1fr;
+        gap: 0.35rem 0.85rem;
+        padding: 1rem 0;
+        border-top: 1px solid #e6e3dc;
+      }
+
+      .page-travelx .travelx-steps li:last-child {
+        border-bottom: 1px solid #e6e3dc;
+      }
+
+      .page-travelx .travelx-steps .num {
+        font-family: var(--font-title);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--text-heading);
+      }
+
+      .page-travelx .travelx-steps h3 {
+        margin-bottom: 0.3rem;
+      }
+
+      .page-travelx .travelx-steps p {
+        margin-bottom: 0;
+      }
+
+      .page-travelx .travelx-types {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0 2rem;
+        margin: 1.25rem 0 0;
+        padding: 0;
+        border-top: 1px solid #e6e3dc;
+      }
+
+      .page-travelx .travelx-types li {
+        padding: 0.85rem 0;
+        border-bottom: 1px solid #e6e3dc;
+        font-family: var(--font-title);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        line-height: 1.35;
+        color: var(--text-heading);
+      }
+
+      .page-travelx .travelx-aside {
+        margin: 1.75rem 0 0;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        border-left: 2px solid #d8d5cd;
+      }
+
+      .page-travelx .travelx-aside p {
+        margin: 0;
+        color: var(--text-heading);
+      }
+
+      .page-travelx .travelx-follow {
+        margin-top: 1.5rem;
+      }
+
+      .page-travelx .travelx-status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 0.85rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .page-travelx .travelx-status li {
+        margin: 0;
+        padding: 0.4rem 0.7rem;
+        font-size: 0.92rem;
+        color: var(--text-heading);
+        background: #f4f2ed;
+        border: 1px solid #e3e1db;
+      }
+
+      .page-travelx .travelx-objective {
+        margin-top: 1.75rem;
+      }
+
+      .page-travelx .travelx-objective-kicker {
+        margin: 0 0 0.2rem;
+        font-family: var(--font-title);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        color: var(--text-heading);
+      }
+
+      .page-travelx .travelx-objective-flag {
+        margin: 0 0 1.35rem;
+        color: #777770;
+      }
+
+      .page-travelx .travelx-meter + .travelx-meter {
+        margin-top: 1.25rem;
+      }
+
+      .page-travelx .travelx-meter-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: baseline;
+        margin-bottom: 0.45rem;
+      }
+
+      .page-travelx .travelx-meter-row span {
+        color: var(--text-heading);
+      }
+
+      .page-travelx .travelx-meter-row strong {
+        font-family: var(--font-title);
+        font-weight: 500;
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+        color: var(--text-heading);
+      }
+
+      .page-travelx .travelx-meter-track {
+        height: 0.45rem;
+        background: #eceae4;
+      }
+
+      .page-travelx .travelx-meter-track span {
+        display: block;
+        height: 100%;
+        background: #1a1a1a;
+      }
+
+      .page-travelx .travelx-meter-track .is-current {
+        width: 10%;
+      }
+
+      .page-travelx .travelx-meter-track .is-target {
+        width: 92%;
+      }
+
+      .page-travelx .travelx-meter-note {
+        margin: 1.15rem 0 0;
+        font-size: 0.95rem;
+        color: #777770;
+      }
+
+      .page-travelx .travelx-figures {
+        margin-top: clamp(1.75rem, 4vw, 3rem);
+      }
+
+      .page-travelx .travelx-cols-2,
+      .page-travelx .travelx-cols-3,
+      .page-travelx .travelx-gallery,
+      .page-travelx .travelx-split,
+      .page-travelx .travelx-copy-split {
+        display: grid;
+        gap: clamp(1rem, 2.2vw, 1.5rem);
+      }
+
+      .page-travelx .travelx-copy-split {
+        gap: clamp(1.5rem, 4vw, 3.25rem);
+        align-items: start;
+      }
+
+      .page-travelx .travelx-split-stack {
+        display: grid;
+        gap: clamp(1rem, 2.2vw, 1.5rem);
+      }
+
+      .page-travelx .travelx-ph {
+        margin: 0;
+      }
+
+      .page-travelx .travelx-ph-frame {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 42%),
+          #f1f0ec;
+        border: 1px solid #e3e1db;
+      }
+
+      .page-travelx .travelx-ph--16x9 .travelx-ph-frame {
+        aspect-ratio: 16 / 9;
+      }
+
+      .page-travelx .travelx-ph--4x3 .travelx-ph-frame {
+        aspect-ratio: 4 / 3;
+      }
+
+      .page-travelx .travelx-ph--3x2 .travelx-ph-frame {
+        aspect-ratio: 3 / 2;
+      }
+
+      .page-travelx .travelx-ph--3x4 .travelx-ph-frame {
+        aspect-ratio: 3 / 4;
+        max-width: min(300px, 100%);
+        margin-inline: auto;
+      }
+
+      .page-travelx .travelx-ph-meta {
+        position: relative;
+        z-index: 1;
+        max-width: min(32rem, 88%);
+        padding: 0.75rem;
+        text-align: center;
+      }
+
+      .page-travelx .travelx-ph-label {
+        display: inline-block;
+        margin: 0;
+        padding: 0.35rem 0.7rem;
+        font-size: clamp(0.62rem, 1.1vw, 0.75rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: 1.45;
+        text-transform: uppercase;
+        color: #7b776f;
+        background: rgba(247, 246, 243, 0.88);
+        border: 1px solid rgba(227, 225, 219, 0.9);
+      }
+
+      .page-travelx .travelx-ph-spec,
+      .page-travelx .travelx-ph-note,
+      .page-travelx .travelx-ph-file {
+        margin: 0.45rem 0 0;
+        font-size: clamp(0.72rem, 1.15vw, 0.84rem);
+        line-height: 1.45;
+        color: #7b776f;
+      }
+
+      .page-travelx .travelx-ph-file {
+        font-size: 0.72rem;
+        letter-spacing: 0.01em;
+      }
+
+      .page-travelx .travelx-ph-frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .page-travelx .travelx-ph--contain .travelx-ph-frame img {
+        object-fit: contain;
+        background: #f7f6f3;
+      }
+
+      .page-travelx .travelx-ph-frame:has(img) .travelx-ph-meta {
+        display: none;
+      }
+
+      .page-travelx .travelx-ph .blockquote-footer {
+        margin: 0.85rem 0 0;
+      }
+
+      .page-travelx .travelx-devices {
+        align-items: start;
+      }
+
+      @media (min-width: 700px) {
+        .page-travelx .travelx-types {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .page-travelx .travelx-cols-3 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (min-width: 800px) {
+        .page-travelx .travelx-cols-2,
+        .page-travelx .travelx-copy-split {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .page-travelx .travelx-copy-split .travelx-ph {
+          position: sticky;
+          top: 5.5rem;
+        }
+
+        .page-travelx .travelx-devices {
+          grid-template-columns: 1.35fr 0.65fr;
+        }
+
+        .page-travelx .travelx-split {
+          grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+          align-items: start;
+        }
+      }
+
+      @media (min-width: 640px) {
+        .page-travelx .travelx-gallery {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (min-width: 960px) {
+        .page-travelx .travelx-cols-3,
+        .page-travelx .travelx-gallery {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .page-travelx .case-copy > .container > .row > .col-6 {
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+
+        .page-travelx .section-title {
+          margin-bottom: 1.15rem;
+        }
+      }
+
+      @media (max-width: 699.98px) {
+        .page-travelx .travelx-hero-banner {
+          min-height: 0;
+          align-items: flex-end;
+        }
+
+        .page-travelx .travelx-ph-file {
+          display: none;
+        }
+      }
+    </style>
+</head>
+
+<body class="page-travelx">
+    <div class="status-cover" aria-hidden="true"></div>
+    <main>
+
+          <section class="wrap-up-nav">
+      <div class="container">
+        <div class="row">
+          <div class="col-auto me-auto">
+            <a href="index.html" class="logo-w"><p>YeoJin</p></a>
+          </div>
+          <div class="col-auto text-end site-nav">
+              <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+              </button>
+              <div class="nav-white">
+                  <a href="index.html" aria-current="page"><p>WORK</p></a>
+                  <span class="nav-dot" aria-hidden="true">·</span>
+                  <a href="about.html"><p>ABOUT</p></a>
+                  <span class="nav-dot" aria-hidden="true">·</span>
+                  <a href="https://drive.google.com/file/d/1KnC1cjgxDSazkw0Yxik69sOFYdXjWeun/view?usp=sharing" target="_blank"><p>RESUME</p></a>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero travelx-hero-banner">
+        <div class="text-center content">
+              <h1 class="display-2">Simplifying the Insurance Claims Experience</h1>
+              <p class="travelx-deck">Transforming a complex travel insurance claims process into a more intuitive, structured and customer-centred digital experience.</p>
+              <p class="travelx-hero-line"><small>TravelX · Cover-More, part of Zurich Insurance Group</small></p>
+        </div>
+    </section>
+
+
+        <section class="wrap-up">
+          <div class="container text-left">
+              <div class="row">
+                  <div class="col-sm">
+                      <h4 class="sub-title">Company</h4>
+                      <p>Cover-More,<br>part of Zurich Insurance Group</p>
+                  </div>
+                  <br><br>
+
+                  <div class="col-sm">
+                      <h4 class="sub-title">Role</h4>
+                      <p>Product UX Designer (Co-op)<br>Primary UX designer</p>
+                  </div>
+                  <br><br>
+
+                  <div class="col-sm">
+                      <h4 class="sub-title">Duration</h4>
+                      <p>June to September 2023</p>
+                  </div>
+                  <br><br>
+
+                  <div class="col-sm">
+                      <h4 class="sub-title">Business area</h4>
+                      <p>North America Claims</p>
+                  </div>
+              </div>
+          </div>
+        </section>
+
+
+      <section class="wrap-up case-copy" id="overview">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">Overview —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        Travel insurance claims can be stressful, especially when customers are already dealing with unexpected situations during their journeys.
+                      </p>
+                      <p class="lead">
+                        For Cover-More's TravelX platform, part of Zurich Insurance Group, the opportunity was to rethink how customers submit and manage their travel insurance claims. The goal was to make the experience easier to navigate, improve transparency throughout the process and create a more structured digital claims journey.
+                      </p>
+                      <p class="lead">
+                        I was the primary UX designer. I led the UX design work and collaborated with one UX researcher, one technical lead and two business analysts throughout research, discovery, information architecture, user flows, wireframes and UI design.
+                      </p>
+                </div>
+              </div>
+
+              <!-- Add the image inside .travelx-ph-frame. The frame keeps its ratio and the label hides. -->
+              <div class="travelx-figures">
+                <figure class="travelx-ph travelx-ph--16x9 travelx-hero">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Hero image | TravelX Claims Portal</p>
+                      <p class="travelx-ph-spec">16:9 · suggested 1920 × 1080</p>
+                      <p class="travelx-ph-note">Insert the main TravelX interface, or a collection of final UI screens.</p>
+                      <p class="travelx-ph-file">images/travelx-hero.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>TravelX claims portal</cite>
+                  </figcaption>
+                </figure>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up" id="challenge">
+          <div class="container text-left">
+              <div class="travelx-copy-split">
+                <div>
+                  <h2 class="display-6 section-title">A complicated process during an already stressful time —</h2>
+                  <p class="lead">
+                    Submitting an insurance claim should be straightforward. For customers of Cover-More, part of Zurich Insurance Group, the existing experience created friction at the moments they needed to understand what information was required, submit supporting documents and keep track of their claims.
+                  </p>
+
+                  <div class="travelx-block">
+                    <h3 class="sub-title">Limited claim visibility</h3>
+                    <p>Customers had difficulty understanding the status of their claims and knowing what would happen next.</p>
+                  </div>
+                  <div class="travelx-block">
+                    <h3 class="sub-title">Repeated document submission</h3>
+                    <p>Customers sometimes had to resend supporting documents, creating additional effort and uncertainty.</p>
+                  </div>
+                  <div class="travelx-block">
+                    <h3 class="sub-title">Lack of process transparency</h3>
+                    <p>The overall process could be slow, leaving customers without a clear understanding of where their claim stood.</p>
+                  </div>
+
+                  <blockquote class="story-quote">
+                    <p>How might we create a more intuitive and transparent digital claims experience that helps customers submit the right information, understand the process and feel more informed throughout their claims journey?</p>
+                  </blockquote>
+                </div>
+
+                <figure class="travelx-ph travelx-ph--4x3 travelx-current">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Current experience | Key pain points</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert the existing experience, research findings, or pain-point documentation. Not a reconstructed interface.</p>
+                      <p class="travelx-ph-file">images/travelx-current.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Existing experience and pain points</cite>
+                  </figcaption>
+                </figure>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up case-copy" id="users">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">Designing around different user needs —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        The claims experience needed to support multiple groups involved in the insurance claims process. Understanding their needs was important to creating an experience that worked for customers as well as the teams responsible for reviewing and supporting claims.
+                      </p>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Customers</h3>
+                        <p>People submitting travel insurance claims who need clear instructions, a straightforward submission process and better visibility into their claims.</p>
+                      </div>
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Claims examiners</h3>
+                        <p>Employees responsible for reviewing submitted claims, assessing supporting documentation and progressing claims through the process.</p>
+                      </div>
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Customer service teams</h3>
+                        <p>Employees who support customers with questions about their claims and help resolve issues during the process.</p>
+                      </div>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Research activities</h3>
+                        <p>To understand the existing experience and identify opportunities for improvement, I:</p>
+                        <ul class="travelx-list">
+                          <li>Conducted interviews.</li>
+                          <li>Developed customer personas.</li>
+                          <li>Identified key pain points and user needs.</li>
+                          <li>Worked with stakeholders to understand business and operational requirements.</li>
+                        </ul>
+                      </div>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Design consideration</h3>
+                        <p>The experience needed to balance a simple customer-facing journey with the information and documentation requirements of the claims process.</p>
+                      </div>
+                </div>
+              </div>
+
+              <div class="travelx-figures travelx-cols-3">
+                <figure class="travelx-ph travelx-ph--4x3 travelx-research">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Research | Interview insights</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert interview notes or a synthesis of what customers and teams described.</p>
+                      <p class="travelx-ph-file">images/travelx-research.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Interview insights</cite>
+                  </figcaption>
+                </figure>
+                <figure class="travelx-ph travelx-ph--4x3 travelx-personas">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Personas | Customer profiles</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert the customer personas developed for TravelX.</p>
+                      <p class="travelx-ph-file">images/travelx-personas.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Customer profiles</cite>
+                  </figcaption>
+                </figure>
+                <figure class="travelx-ph travelx-ph--4x3 travelx-findings">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Research | Key findings</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert a summary of key findings and user needs.</p>
+                      <p class="travelx-ph-file">images/travelx-findings.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Key findings</cite>
+                  </figcaption>
+                </figure>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up case-copy" id="mapping">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">Bringing structure to a complex claims journey —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        Before designing the interface, I focused on understanding how the claims process worked and how information should be organized.
+                      </p>
+                      <p class="lead">
+                        The goal was to create a clearer structure for customers while considering the information needed by the teams handling claims at Cover-More.
+                      </p>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Journey mapping</h3>
+                        <p>Mapped the customer experience to identify friction points and opportunities to simplify the process.</p>
+                      </div>
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Information architecture</h3>
+                        <p>Organized the claims content, information requirements and navigation into a more logical structure.</p>
+                      </div>
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Stakeholder alignment</h3>
+                        <p>Facilitated workshops to discuss requirements, clarify workflows and align on the proposed experience.</p>
+                      </div>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Outcome of the design work</h3>
+                        <p>A structured experience that provided a foundation for the claim submission flow and the broader claims management concepts.</p>
+                      </div>
+                </div>
+              </div>
+
+              <div class="travelx-figures">
+                <figure class="travelx-ph travelx-ph--3x2 travelx-ph--contain travelx-journey-map">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">User journey | Current and proposed experience</p>
+                      <p class="travelx-ph-spec">3:2 · suggested 1920 × 1280</p>
+                      <p class="travelx-ph-note">Insert the customer journey map. A taller export will fit inside this frame.</p>
+                      <p class="travelx-ph-file">images/travelx-journey-map.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Current and proposed customer journey</cite>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="travelx-figures travelx-cols-2">
+                <figure class="travelx-ph travelx-ph--4x3 travelx-ph--contain travelx-information-architecture">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Information architecture | Sitemap</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert the claims sitemap or information architecture.</p>
+                      <p class="travelx-ph-file">images/travelx-information-architecture.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Sitemap</cite>
+                  </figcaption>
+                </figure>
+                <figure class="travelx-ph travelx-ph--4x3 travelx-ph--contain travelx-workshops">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Workshops | Workflow and alignment</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert workshop materials or the workflow used to align on the experience.</p>
+                      <p class="travelx-ph-file">images/travelx-workshops.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Workflow and alignment</cite>
+                  </figcaption>
+                </figure>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up case-copy" id="solution">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">A more structured claim submission experience —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        The proposed TravelX experience organized claim submission into a sequence of manageable steps.
+                      </p>
+                      <p class="lead">
+                        Rather than presenting customers with a complicated form, the experience guided them through the information and documentation required to submit a claim.
+                      </p>
+                      <p class="lead">
+                        The flow was designed to make each step easier to understand, provide opportunities to review information and create a clearer sense of progress.
+                      </p>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">The five-step claim submission journey</h3>
+                        <ol class="travelx-steps">
+                          <li>
+                            <span class="num">01</span>
+                            <div>
+                              <h3 class="sub-title">Incident Details</h3>
+                              <p>Customers provide information about the incident and the circumstances surrounding their claim.</p>
+                            </div>
+                          </li>
+                          <li>
+                            <span class="num">02</span>
+                            <div>
+                              <h3 class="sub-title">Review Your Claim</h3>
+                              <p>Customers review the information they have provided before continuing.</p>
+                            </div>
+                          </li>
+                          <li>
+                            <span class="num">03</span>
+                            <div>
+                              <h3 class="sub-title">Upload Documents</h3>
+                              <p>Customers provide the supporting documentation required for their claim.</p>
+                            </div>
+                          </li>
+                          <li>
+                            <span class="num">04</span>
+                            <div>
+                              <h3 class="sub-title">Confirm Your Details</h3>
+                              <p>Customers review and confirm their details before submitting the claim.</p>
+                            </div>
+                          </li>
+                          <li>
+                            <span class="num">05</span>
+                            <div>
+                              <h3 class="sub-title">Confirmation and Next Steps</h3>
+                              <p>Customers receive confirmation that their claim has been submitted, including a claim number and information about what happens next.</p>
+                            </div>
+                          </li>
+                        </ol>
+                      </div>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Design considerations</h3>
+                        <ul class="travelx-list">
+                          <li>Break a complex process into manageable steps.</li>
+                          <li>Clearly communicate what information is required.</li>
+                          <li>Allow customers to review their information before submission.</li>
+                          <li>Make document submission part of the overall journey.</li>
+                          <li>Provide a clear confirmation at the end of the process.</li>
+                        </ul>
+                      </div>
+                </div>
+              </div>
+
+              <div class="travelx-figures">
+                <figure class="travelx-ph travelx-ph--16x9 travelx-ph--contain travelx-claim-flow">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Claim submission | End-to-end user flow</p>
+                      <p class="travelx-ph-spec">16:9 · suggested 1920 × 1080</p>
+                      <p class="travelx-ph-note">Insert the complete claim submission flow.</p>
+                      <p class="travelx-ph-file">images/travelx-claim-flow.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>End-to-end claim submission flow</cite>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="travelx-figures travelx-gallery">
+                <figure class="travelx-ph travelx-ph--4x3 travelx-step-01">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">01 | Incident Details</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert the Incident Details screen.</p>
+                      <p class="travelx-ph-file">images/travelx-step-01.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Incident Details</cite>
+                  </figcaption>
+                </figure>
+                <figure class="travelx-ph travelx-ph--4x3 travelx-step-02">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">02 | Review Your Claim</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert the Review Your Claim screen.</p>
+                      <p class="travelx-ph-file">images/travelx-step-02.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Review Your Claim</cite>
+                  </figcaption>
+                </figure>
+                <figure class="travelx-ph travelx-ph--4x3 travelx-step-03">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">03 | Upload Documents</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert the Upload Documents screen.</p>
+                      <p class="travelx-ph-file">images/travelx-step-03.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Upload Documents</cite>
+                  </figcaption>
+                </figure>
+                <figure class="travelx-ph travelx-ph--4x3 travelx-step-04">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">04 | Confirm Your Details</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert the Confirm Your Details screen.</p>
+                      <p class="travelx-ph-file">images/travelx-step-04.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Confirm Your Details</cite>
+                  </figcaption>
+                </figure>
+                <figure class="travelx-ph travelx-ph--4x3 travelx-step-05">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">05 | Confirmation</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert the confirmation screen, with the claim number and next steps.</p>
+                      <p class="travelx-ph-file">images/travelx-step-05.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Confirmation and next steps</cite>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="travelx-figures">
+                <div class="row">
+                  <div class="col-md-4 d-none d-md-block" aria-hidden="true"></div>
+                  <div class="col-md-8">
+                    <p>The same journey was designed for desktop and mobile, so customers could move through claim submission on either screen.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="travelx-figures travelx-cols-2 travelx-devices">
+                <figure class="travelx-ph travelx-ph--4x3 travelx-desktop-ui">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Desktop | Claim submission</p>
+                      <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                      <p class="travelx-ph-note">Insert a desktop screen from the claim submission journey.</p>
+                      <p class="travelx-ph-file">images/travelx-desktop-ui.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Desktop</cite>
+                  </figcaption>
+                </figure>
+                <figure class="travelx-ph travelx-ph--3x4 travelx-ph--contain travelx-mobile-ui">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Mobile | Claim submission</p>
+                      <p class="travelx-ph-spec">3:4 · suggested 900 × 1200</p>
+                      <p class="travelx-ph-note">Insert the matching mobile screen.</p>
+                      <p class="travelx-ph-file">images/travelx-mobile-ui.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Mobile</cite>
+                  </figcaption>
+                </figure>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up case-copy" id="claim-types">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">Structuring different types of travel insurance claims —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        The portal needed to accommodate a variety of travel insurance claim categories, each with different information and documentation requirements.
+                      </p>
+                      <p class="lead">
+                        The design considered the following claim types:
+                      </p>
+                      <ul class="travelx-types">
+                        <li>Trip Cancellation</li>
+                        <li>Medical Expense</li>
+                        <li>Luggage</li>
+                        <li>Trip Delay</li>
+                        <li>Trip Interruption</li>
+                        <li>Missed Connection</li>
+                        <li>Rental Car</li>
+                        <li>Security Deposit Protection</li>
+                        <li>Accidental Death and Dismemberment</li>
+                        <li>Flight Accident</li>
+                        <li>Emergency Evacuation and Repatriation of Remains</li>
+                      </ul>
+                      <p class="lead travelx-follow">
+                        The experience needed to make it easier for customers to identify the appropriate claim category and understand the information required for their submission.
+                      </p>
+                </div>
+              </div>
+
+              <div class="travelx-figures">
+                <figure class="travelx-ph travelx-ph--16x9 travelx-claim-types">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Claim types | Claim category selection</p>
+                      <p class="travelx-ph-spec">16:9 · suggested 1920 × 1080</p>
+                      <p class="travelx-ph-note">Insert the real claim category selection screen when an export is available.</p>
+                      <p class="travelx-ph-file">images/travelx-claim-types.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Claim category selection</cite>
+                  </figcaption>
+                </figure>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up case-copy" id="future">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">Looking beyond the initial submission —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        Submitting a claim is only one part of the insurance experience. Customers also need to understand what happens after submission and whether additional information is required.
+                      </p>
+                      <p class="lead">
+                        As part of the broader design exploration, I considered opportunities to make the claims management experience more transparent and easier to navigate.
+                      </p>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Future-state concepts</h3>
+                        <div class="travelx-block">
+                          <h3 class="sub-title">Existing claims dashboard</h3>
+                          <p>A centralized view where customers could access their submitted claims.</p>
+                        </div>
+                        <div class="travelx-block">
+                          <h3 class="sub-title">Claim status visibility</h3>
+                          <p>A clearer view of where a claim stands throughout the review process.</p>
+                        </div>
+                        <div class="travelx-block">
+                          <h3 class="sub-title">Document tracking</h3>
+                          <p>A way to understand whether submitted documents had been received and reviewed.</p>
+                        </div>
+                        <div class="travelx-block">
+                          <h3 class="sub-title">Additional document uploads</h3>
+                          <p>An opportunity for customers to provide further supporting documentation when needed.</p>
+                        </div>
+                      </div>
+
+                      <div class="travelx-block">
+                        <h3 class="sub-title">Document status concepts</h3>
+                        <ul class="travelx-status">
+                          <li>Received</li>
+                          <li>Reviewed</li>
+                          <li>Approved or Rejected</li>
+                          <li>Not Received</li>
+                        </ul>
+                      </div>
+
+                      <div class="travelx-aside">
+                        <p>These were broader future-state concepts explored during the design process. They are not confirmed MVP features, and this case study does not present them as implemented.</p>
+                      </div>
+                </div>
+              </div>
+
+              <div class="travelx-figures travelx-split">
+                <figure class="travelx-ph travelx-ph--16x9 travelx-future-state">
+                  <div class="travelx-ph-frame">
+                    <div class="travelx-ph-meta">
+                      <p class="travelx-ph-label">Future state | Claims dashboard</p>
+                      <p class="travelx-ph-spec">16:9 · suggested 1920 × 1080</p>
+                      <p class="travelx-ph-note">Insert the exploratory claims dashboard. This is a future-state concept.</p>
+                      <p class="travelx-ph-file">images/travelx-future-state.jpg</p>
+                    </div>
+                  </div>
+                  <figcaption class="blockquote-footer text-center">
+                    <cite>Claims dashboard concept</cite>
+                  </figcaption>
+                </figure>
+                <div class="travelx-split-stack">
+                  <figure class="travelx-ph travelx-ph--4x3 travelx-future-status">
+                    <div class="travelx-ph-frame">
+                      <div class="travelx-ph-meta">
+                        <p class="travelx-ph-label">Future state | Claim status</p>
+                        <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                        <p class="travelx-ph-note">Insert the exploratory claim status view.</p>
+                        <p class="travelx-ph-file">images/travelx-future-status.jpg</p>
+                      </div>
+                    </div>
+                    <figcaption class="blockquote-footer text-center">
+                      <cite>Claim status concept</cite>
+                    </figcaption>
+                  </figure>
+                  <figure class="travelx-ph travelx-ph--4x3 travelx-future-documents">
+                    <div class="travelx-ph-frame">
+                      <div class="travelx-ph-meta">
+                        <p class="travelx-ph-label">Future state | Document tracking</p>
+                        <p class="travelx-ph-spec">4:3 · suggested 1600 × 1200</p>
+                        <p class="travelx-ph-note">Insert the exploratory document tracking view.</p>
+                        <p class="travelx-ph-file">images/travelx-future-documents.jpg</p>
+                      </div>
+                    </div>
+                    <figcaption class="blockquote-footer text-center">
+                      <cite>Document tracking concept</cite>
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up case-copy" id="objective">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">Supporting a shift towards digital claims —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        An important business objective for Cover-More, part of Zurich Insurance Group, was to increase the proportion of claims submitted online.
+                      </p>
+                      <p class="lead">
+                        The target was to increase online claims submissions from 10% to over 90%.
+                      </p>
+                      <p class="lead">
+                        The redesigned experience aimed to support this transition by making the digital claims journey more accessible, structured and easier to complete.
+                      </p>
+
+                      <div class="travelx-objective">
+                        <p class="travelx-objective-kicker">Business objective</p>
+                        <p class="travelx-objective-flag">These figures are the target, not a measured project result.</p>
+                        <div class="travelx-meter">
+                          <div class="travelx-meter-row">
+                            <span>Current online claims submission</span>
+                            <strong>10%</strong>
+                          </div>
+                          <div class="travelx-meter-track" aria-hidden="true"><span class="is-current"></span></div>
+                        </div>
+                        <div class="travelx-meter">
+                          <div class="travelx-meter-row">
+                            <span>Business target</span>
+                            <strong>Over 90%</strong>
+                          </div>
+                          <div class="travelx-meter-track" aria-hidden="true"><span class="is-target"></span></div>
+                        </div>
+                        <p class="travelx-meter-note">The comparison shows the business objective for online claims submission. It does not mean the target was achieved.</p>
+                      </div>
+                </div>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up case-copy" id="contribution">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">Connecting customer needs with business and operational requirements —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        As the primary UX designer, I led the design work across the project, working closely with research, technology and business stakeholders at Cover-More.
+                      </p>
+                      <p>My contribution included:</p>
+                      <ul class="travelx-list">
+                        <li>Conducting interviews and developing customer personas.</li>
+                        <li>Identifying user pain points and opportunities.</li>
+                        <li>Facilitating stakeholder workshops.</li>
+                        <li>Developing the information architecture and sitemap.</li>
+                        <li>Mapping user journeys and workflows.</li>
+                        <li>Designing user flows and wireframes.</li>
+                        <li>Creating responsive desktop and mobile interfaces.</li>
+                        <li>Developing an interactive prototype for stakeholder review.</li>
+                      </ul>
+                      <p class="lead travelx-follow">
+                        The work required balancing customer needs with business requirements and the operational complexity of insurance claims.
+                      </p>
+                </div>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up case-copy" id="reflection">
+          <div class="container text-left">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <h2 class="display-6 section-title">Making a complex process easier to navigate —</h2>
+                </div>
+                <div class="col-md-8">
+                      <p class="lead">
+                        TravelX reinforced the importance of looking beyond individual screens when designing complex enterprise experiences.
+                      </p>
+                      <p class="lead">
+                        Insurance claims involve multiple user groups, information requirements and operational steps. Improving the experience requires a clear understanding of the complete journey, not simply simplifying individual forms.
+                      </p>
+                      <p class="lead">
+                        My focus was on bringing structure to the claims process, making information easier to understand and considering how customers could be better supported throughout their experience.
+                      </p>
+                      <p class="lead">
+                        The project allowed me to work across research, information architecture, interaction design and responsive UI, while collaborating closely with business and technical stakeholders.
+                      </p>
+                </div>
+              </div>
+          </div>
+      </section>
+
+
+      <section class="wrap-up">
+        <div class="container">
+          <div class="row">
+            <div class="col-auto me-auto">
+              <a href="index.html"><i class="fa fa-angle-left fa-lg" id="icon-left"></i><h4 class="sub-title-b">Work</h4>
+                <p>All projects</p></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <footer class="wrap-up">
+        <div class="container text-center">
+          <div class="row">
+            <div class="col-auto me-auto">
+              <p><small class="footer-small">© Yeojin Choi, 2026</small></p>
+            </div>
+            <div class="col-auto">
+              <a href="https://www.linkedin.com/in/yeojinchoi/" target="_blank" id="icon"><i class="fa fa-linkedin-square fa-1x"></i></a>
+              <a href="https://dribbble.com/yeojin" target="_blank" id="icon"><i class="fa fa-dribbble fa-1x"></i></a>
+              <a href="https://github.com/yeojiinchoii" target="_blank" id="icon"><i class="fa fa-github fa-1x"></i></a>
+              <a href="mailto:yeojiinchoii@gmail.com" id="icon"><i class="fa fa fa-envelope fa-1x"></i></a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+    <button class="d-none" type="button" onclick="scrollToTop()" id="back-to-up" aria-label="Back to top">
+      <i class="fa fa-arrow-up" aria-hidden="true"></i>
+    </button>
+</body>
+</html>

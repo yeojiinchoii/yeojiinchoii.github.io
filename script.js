@@ -702,6 +702,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.querySelectorAll('.work-item').forEach((item) => {
+    if (item.tagName !== 'A' || !item.getAttribute('href')) {
+      return;
+    }
     const bg = item.querySelector('.work-item-bg');
 
     item.addEventListener('click', (event) => {

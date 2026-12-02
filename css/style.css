@@ -236,6 +236,37 @@ body {
 .work-item.preview-debitsuccess { --preview: var(--hero-debitsuccess); }
 .work-item.preview-wordle { --preview: var(--hero-wordle); }
 
+.work-item.is-pending {
+  cursor: default;
+}
+
+.work-item.is-pending .title-b {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.work-item.is-pending .work-item-bg {
+  background-color: #1c1c1c;
+  background-image: none;
+}
+
+.page-dark .work-item.is-pending,
+.page-dark .work-item.is-pending:hover,
+.page-dark .work-item.is-pending:hover .title-b,
+.work-item.is-pending:hover .title-b,
+.work-list:hover .work-item.is-pending .title-b,
+.work-list:hover .work-item.is-pending:hover .title-b,
+.work-item.is-pending.is-opening .title-b {
+  color: rgba(255, 255, 255, 0.3);
+  text-shadow: none;
+  transform: none;
+}
+
+.work-item.is-pending:hover .work-item-bg,
+.work-item.is-pending.is-opening .work-item-bg {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
   .work-item {
     display: block;
     position: relative;
@@ -331,6 +362,13 @@ body {
   .work-item .title-sub::before {
     content: "–";
     margin-right: 0.4rem;
+    font-style: normal;
+  }
+
+  .work-item .title-field::before {
+    content: "•";
+    margin-left: 0.45rem;
+    margin-right: 0.45rem;
     font-style: normal;
   }
 
