@@ -466,7 +466,7 @@
       html.zurich-open .page-travelx .travelx-lock,
       html:not(.zurich-open) .page-travelx #travelx-case,
       html:not(.zurich-open) .page-travelx footer.wrap-up {
-        display: none;
+        display: none !important;
       }
 
       .page-travelx .travelx-lock-form {
@@ -536,11 +536,16 @@
       }
     </style>
     <script>
-      try {
-        if (sessionStorage.getItem('zurich-case-ok') === '1') {
-          document.documentElement.classList.add('zurich-open');
+      (function () {
+        var open = false;
+        try {
+          open = sessionStorage.getItem('zurich-case-ok') === '1';
+        } catch (error) {}
+        if (!open) {
+          window.__zurichAttempt = window.prompt('Enter the password to view the Zurich project.');
         }
-      } catch (error) {}
+        document.documentElement.classList.toggle('zurich-open', open);
+      })();
     </script>
 </head>
 
@@ -572,7 +577,7 @@
       </div>
     </section>
 
-    <section class="travelx-lock" aria-labelledby="travelx-lock-title">
+    <section class="travelx-lock" aria-labelledby="travelx-lock-title" style="position:fixed;inset:0;z-index:2147483646;background:#141414;">
       <form class="travelx-lock-form" id="travelx-lock-form">
         <h1 class="display-6" id="travelx-lock-title">Zurich</h1>
         <p>Enter the password to view this project.</p>
@@ -583,7 +588,7 @@
       </form>
     </section>
 
-    <div id="travelx-case" aria-hidden="true" inert>
+    <div id="travelx-case" hidden aria-hidden="true" inert>
     <section class="hero travelx-hero-banner">
         <div class="text-center content">
               <h1 class="display-2">Simplifying the Insurance Claims Experience</h1>
@@ -1368,6 +1373,7 @@
         const reveal = () => {
           document.documentElement.classList.add('zurich-open');
           if (caseEl) {
+            caseEl.hidden = false;
             caseEl.removeAttribute('aria-hidden');
             caseEl.inert = false;
           }
@@ -1385,11 +1391,25 @@
           });
         };
 
-        if (document.documentElement.classList.contains('zurich-open')) {
-          reveal();
-        } else if (input) {
-          input.focus();
-        }
+        const finishAttempt = async () => {
+          if (document.documentElement.classList.contains('zurich-open')) {
+            reveal();
+            return;
+          }
+          const attempt = window.__zurichAttempt;
+          if (typeof attempt === 'string' && attempt.length && await digest(attempt) === HASH) {
+            reveal();
+            return;
+          }
+          if (typeof attempt === 'string' && attempt.length) {
+            window.alert("That password isn't right.");
+          }
+          if (input) {
+            input.focus();
+          }
+        };
+
+        finishAttempt();
 
         if (!form || !input) {
           return;
