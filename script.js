@@ -1,35 +1,44 @@
-// let myEle = document.getElementsByClassName("back-to-top-link");
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".nav-toggle");
+  if (!header || !toggle) return;
 
-// window.onscroll = function () {
-//   scrollFunction();
-// };
+  const setOpen = (open) => {
+    header.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-locked", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
 
-// function scrollFunction() {
-//   if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-//     myEle[0].style.display = "block";
-//   } else {
-//     myEle[0].style.display = "none";
-//   }
-// }
+  toggle.addEventListener("click", () => {
+    setOpen(!header.classList.contains("is-open"));
+  });
 
-// function topFunction() {
-//   document.body.scrollTop = 0;
-//   document.documentElement.scrollTop = 0;
-// }
+  header.querySelectorAll(".site-nav a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
 
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) setOpen(false);
+  });
 
-window.onscroll = () => {
-  toggleTopButton();
-}
-function scrollToTop(){
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+});
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function toggleTopButton() {
-  if (document.body.scrollTop > 20 ||
-      document.documentElement.scrollTop > 20) {
-    document.getElementById('back-to-up').classList.remove('d-none');
+  const btn = document.getElementById("back-to-up");
+  if (!btn) return;
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    btn.classList.remove("d-none");
   } else {
-    document.getElementById('back-to-up').classList.add('d-none');
+    btn.classList.add("d-none");
   }
 }
+
+window.addEventListener("scroll", toggleTopButton);
