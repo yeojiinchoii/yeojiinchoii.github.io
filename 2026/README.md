@@ -2,8 +2,6 @@
 
 Personal portfolio. GitHub Pages is served from this repository **root**, so the live address stays [https://yeojiinchoii.github.io/](https://yeojiinchoii.github.io/).
 
-Nothing is pushed until you say it looks good locally.
-
 ## Versions
 
 - **2026 (current)** — homepage and pages at the repository root. A full copy also lives in `2026/` so you can review that folder on its own (`2026/index.html`).
