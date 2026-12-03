@@ -31,6 +31,17 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function placeBackToTop() {
+  const backToUp = document.getElementById('back-to-up');
+  const footer = document.querySelector('footer');
+  if (!backToUp || !footer) {
+    return;
+  }
+  const gap = 12;
+  const footerHeight = Math.ceil(footer.getBoundingClientRect().height);
+  backToUp.style.bottom = `${footerHeight + gap}px`;
+}
+
 function toggleTopButton() {
   const btn = document.getElementById("back-to-up");
   if (!btn) return;
