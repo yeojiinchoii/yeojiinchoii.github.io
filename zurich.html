@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
     <title>Yeojin - Zurich</title>
+    <meta name="robots" content="noindex">
 
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
@@ -20,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=20261116f" />
-    <script src="script.js"></script>
+    <script src="script.js?v=20261202c"></script>
     <style>
       /* TravelX case study. Scoped to this page so shared CSS stays unchanged.
          To replace a placeholder, add an img inside .travelx-ph-frame:
@@ -451,7 +452,96 @@
           display: none;
         }
       }
+
+      .page-travelx .travelx-lock {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #141414;
+        padding: calc(6.25rem + env(safe-area-inset-top, 0px)) var(--page-gutter) clamp(2.75rem, 6vw, 4.5rem);
+      }
+
+      html.zurich-open .page-travelx .travelx-lock,
+      html:not(.zurich-open) .page-travelx #travelx-case,
+      html:not(.zurich-open) .page-travelx footer.wrap-up {
+        display: none;
+      }
+
+      .page-travelx .travelx-lock-form {
+        width: min(100%, 22rem);
+        margin: 0;
+        text-align: center;
+      }
+
+      .page-travelx .travelx-lock h1 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(2.15rem, 4.8vw, 3.2rem);
+      }
+
+      .page-travelx .travelx-lock p {
+        margin: 0.9rem 0 0;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .page-travelx .travelx-lock input {
+        display: block;
+        width: 100%;
+        margin: 1.6rem 0 0;
+        padding: 0.75rem 0.2rem;
+        border: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+        border-radius: 0;
+        background: transparent;
+        color: #fff;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        text-align: center;
+        outline: none;
+        -webkit-text-fill-color: #fff;
+      }
+
+      .page-travelx .travelx-lock input::placeholder {
+        color: rgba(255, 255, 255, 0.45);
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.45);
+      }
+
+      .page-travelx .travelx-lock input:focus {
+        border-bottom-color: #fff;
+      }
+
+      .page-travelx .travelx-lock button {
+        margin-top: 1.35rem;
+        padding: 0.72rem 1.5rem;
+        border: 0;
+        background: #fff;
+        color: #141414;
+        font-family: var(--font-title);
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+      }
+
+      .page-travelx .travelx-lock button:hover,
+      .page-travelx .travelx-lock button:focus-visible {
+        background: #e8e8e8;
+      }
+
+      .page-travelx .travelx-lock-error {
+        min-height: 1.25em;
+        color: #ffb0b0;
+      }
     </style>
+    <script>
+      try {
+        if (sessionStorage.getItem('zurich-case-ok') === '1') {
+          document.documentElement.classList.add('zurich-open');
+        }
+      } catch (error) {}
+    </script>
 </head>
 
 <body class="page-travelx">
@@ -482,6 +572,18 @@
       </div>
     </section>
 
+    <section class="travelx-lock" aria-labelledby="travelx-lock-title">
+      <form class="travelx-lock-form" id="travelx-lock-form">
+        <h1 class="display-6" id="travelx-lock-title">Zurich</h1>
+        <p>Enter the password to view this project.</p>
+        <input id="travelx-password" type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+        <button type="submit">Continue</button>
+        <p class="travelx-lock-error" id="travelx-lock-error" role="alert" hidden></p>
+        <noscript><p>JavaScript is required to open this project.</p></noscript>
+      </form>
+    </section>
+
+    <div id="travelx-case" aria-hidden="true" inert>
     <section class="hero travelx-hero-banner">
         <div class="text-center content">
               <h1 class="display-2">Simplifying the Insurance Claims Experience</h1>
@@ -1225,6 +1327,7 @@
           </div>
         </div>
       </section>
+    </div>
 
 
       <footer class="wrap-up">
@@ -1248,5 +1351,68 @@
     <button class="d-none" type="button" onclick="scrollToTop()" id="back-to-up" aria-label="Back to top">
       <i class="fa fa-arrow-up" aria-hidden="true"></i>
     </button>
+    <script>
+      (function () {
+        const HASH = 'dab70ff23cb3d41a199c2720a7cb96a107709016277649831980b84630fd95ac';
+        const form = document.getElementById('travelx-lock-form');
+        const input = document.getElementById('travelx-password');
+        const error = document.getElementById('travelx-lock-error');
+        const caseEl = document.getElementById('travelx-case');
+
+        const digest = async (value) => {
+          const data = new TextEncoder().encode(value);
+          const hash = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(hash)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
+        };
+
+        const reveal = () => {
+          document.documentElement.classList.add('zurich-open');
+          if (caseEl) {
+            caseEl.removeAttribute('aria-hidden');
+            caseEl.inert = false;
+          }
+          try {
+            sessionStorage.setItem('zurich-case-ok', '1');
+          } catch (error) {}
+          requestAnimationFrame(() => {
+            window.dispatchEvent(new Event('scroll'));
+            document.querySelectorAll('#travelx-case section.wrap-up').forEach((section) => {
+              const rect = section.getBoundingClientRect();
+              if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+                section.classList.add('is-visible');
+              }
+            });
+          });
+        };
+
+        if (document.documentElement.classList.contains('zurich-open')) {
+          reveal();
+        } else if (input) {
+          input.focus();
+        }
+
+        if (!form || !input) {
+          return;
+        }
+
+        input.addEventListener('input', () => {
+          error.hidden = true;
+        });
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const ok = await digest(input.value) === HASH;
+          if (!ok) {
+            error.hidden = false;
+            error.textContent = "That password isn't right.";
+            input.select();
+            return;
+          }
+          error.hidden = true;
+          reveal();
+          window.scrollTo(0, 0);
+        });
+      })();
+    </script>
 </body>
 </html>

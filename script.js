@@ -105,26 +105,19 @@ function initAboutManifest() {
     });
   };
 
-  const getVisibleIntroCount = (chars) => {
-    const lines = [];
-    chars.forEach((char, index) => {
-      const rect = char.getBoundingClientRect();
-      if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
-        return;
+  const triggerLine = () => window.innerHeight * 0.78;
+
+  const countAbove = (chars) => {
+    const trigger = triggerLine();
+    let count = 0;
+    for (let i = 0; i < chars.length; i += 1) {
+      if (chars[i].getBoundingClientRect().top < trigger) {
+        count = i + 1;
+      } else {
+        break;
       }
-      const lineTop = Math.round(rect.top / 4) * 4;
-      const lastLine = lines[lines.length - 1];
-      if (lastLine && Math.abs(lastLine.top - lineTop) <= 4) {
-        lastLine.lastIndex = index;
-        return;
-      }
-      lines.push({ top: lineTop, lastIndex: index });
-    });
-    if (!lines.length) {
-      return 0;
     }
-    const targetLine = lines[Math.min(2, lines.length) - 1];
-    return targetLine ? targetLine.lastIndex + 1 : 0;
+    return count;
   };
 
   const manifests = [];
@@ -161,15 +154,10 @@ function initAboutManifest() {
   };
 
   const update = () => {
-    const trigger = window.innerHeight * 0.78;
     manifests.forEach((manifest) => {
-      let count = 0;
-      for (let i = 0; i < manifest.chars.length; i += 1) {
-        if (manifest.chars[i].getBoundingClientRect().top < trigger) {
-          count = i + 1;
-        } else {
-          break;
-        }
+      let count = countAbove(manifest.chars);
+      if (manifest.introCount < manifest.introTarget) {
+        count = Math.min(count, manifest.introCount);
       }
       manifest.scrollCount = count;
       applyActiveCount(manifest);
@@ -188,12 +176,14 @@ function initAboutManifest() {
   };
 
   manifests.forEach((manifest) => {
-    const introCount = getVisibleIntroCount(manifest.chars);
+    const introCount = countAbove(manifest.chars);
+    manifest.introTarget = introCount;
+    const step = introCount > 220 ? 8 : 14;
     manifest.chars.slice(0, introCount).forEach((_, index) => {
       const timer = window.setTimeout(() => {
         manifest.introCount = Math.max(manifest.introCount, index + 1);
         applyActiveCount(manifest);
-      }, index * 16);
+      }, index * step);
       manifest.timers.push(timer);
     });
   });
