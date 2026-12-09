@@ -1596,6 +1596,14 @@ body.nav-open #back-to-up:not(.d-none) {
   margin-bottom: 0;
 }
 
+.review-highlight {
+  background-color: rgba(255, 214, 90, 0.38);
+  color: inherit;
+  padding: 0.02em 0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .measure-review-meta {
   margin-top: 0.15rem;
   margin-bottom: 0.45rem;
