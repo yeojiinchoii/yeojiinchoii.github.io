@@ -1553,17 +1553,6 @@ body.nav-open #back-to-up:not(.d-none) {
   border-collapse: collapse;
 }
 
-.measure-table th {
-  padding: 0 1.75rem 0.85rem 0;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: left;
-  color: #777770;
-  border-bottom: 1px solid #e3e1db;
-}
-
 .measure-table td {
   padding: 1.05rem 1.75rem 0 0;
   vertical-align: baseline;
@@ -1572,7 +1561,6 @@ body.nav-open #back-to-up:not(.d-none) {
   color: var(--text-body);
 }
 
-.measure-table th:last-child,
 .measure-table td:last-child {
   width: 1%;
   padding-right: 0;
