@@ -1547,7 +1547,6 @@ body.nav-open #back-to-up:not(.d-none) {
 
 .measure-table {
   width: 100%;
-  max-width: 38rem;
   margin-top: clamp(2rem, 4vw, 2.75rem);
   margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
   border-collapse: collapse;
@@ -1572,7 +1571,7 @@ body.nav-open #back-to-up:not(.d-none) {
 }
 
 .customer-voices {
-  max-width: 38rem;
+  width: 100%;
 }
 
 .customer-voices > .sub-title {
